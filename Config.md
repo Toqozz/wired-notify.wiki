@@ -17,12 +17,31 @@ A basic layout configuration could consist of as little as 3 blocks:
 - A `NotificationBlock`, the base block for all notifications, which configures properties such as the notification background and its position.
 - Two `TextBlock`s: one for the summary text and one for the body text.
 ```rust
-layout: (
-    hook: Hook(parent_hook: TL, self_hook: TL),
-    offset: Vec2(x: 7.0, y: 7.0),
-    params: NotificationBlock((
-        ...
-    )),
+layout_dict: [
+    (
+        name: "root",
+        parent: "",
+        hook: Hook(parent_hook: TL, self_hook: TL),
+        offset: Vec2(x: 7.0, y: 7.0),
+        params: NotificationBlock(( ... )),
+    ),
+
+    (
+        name: "summary",
+        parent: "root",
+        hook: Hook(parent_hook: TL, self_hook: TL),
+        offset: Vec2(x: 0.0, y: 0.0),
+        params: TextBlock((
+            text: "%s",
+            ...
+        )),
+    ),
+
+    (
+        name: "body",
+        parent: "summary",
+        
+
     children: [(          // summary block
         hook: Hook(parent_hook: TL, self_hook: TL),
         offset: Vec2(x: 0.0, y: 0.0),
