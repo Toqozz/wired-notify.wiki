@@ -18,6 +18,7 @@ A basic layout configuration could consist of as little as 3 blocks:
 - Two `TextBlock`s: one for the summary text and one for the body text.
 ```rust
 layout_dict: [
+    // Base block -- all layouts must have this.
     (
         name: "root",
         parent: "",
@@ -26,6 +27,7 @@ layout_dict: [
         params: NotificationBlock(( ... )),
     ),
 
+    // Summary block.
     (
         name: "summary",
         parent: "root",
@@ -37,31 +39,28 @@ layout_dict: [
         )),
     ),
 
+    // Body block.
     (
         name: "body",
         parent: "summary",
-        
-
-    children: [(          // summary block
-        hook: Hook(parent_hook: TL, self_hook: TL),
+        hook: Hook(parent_hook: MR, self_hook: ML),
         offset: Vec2(x: 0.0, y: 0.0),
         params: TextBlock((
-            text: "%s",
+            text: "%b",
             ...
-        )),
-        children: [(      // body block
-            hook: Hook(parent_hook: MR, self_hook: ML),
-            offset: Vec2(x: 0.0, y: 0.0),
-            params: TextBlock((
-                text: "%b",
-                ...
-            )),
-            children: [],
-        )],
-    )],
-),
+        ))
+    ),
+]
 ```
-In human readable terms, this is basically:
-- Notification Block
-    - Text Block
-        - Text Block
+
+![basic layout](https://raw.githubusercontent.com/Toqozz/wired-notify/master/readme_stuff/layout_basic.png)
+
+So we have the root `NotificationBlock` which has a child `TextBlock` which has a child `TextBlock`:
+- `NotificationBlock`
+    - `TextBlock`
+        - `TextBlock`
+
+
+#### Why do we even need `parent`->`child` relationships, and what do those `hook` and `offset` parameters do?
+Let's take a look at a notification with a more complete config, shown below.
+ 
