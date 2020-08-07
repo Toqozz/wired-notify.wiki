@@ -1,6 +1,7 @@
 # ImageBlock
 This block shows images in notification data, like album artwork and stuff like that.
 
+## Properties
 | Name | Type | Description | Example |
 | :--- | :--- | :---        | :---    |
 | `image_type` | `ImageType` | The type of image that this block should display, either `App` or `Hint`.  `Hint` images usually show things such as album artwork and display pictures, while `App` images are usually for app icons or user defined images. | `image_type: Hint` |
