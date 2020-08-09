@@ -9,6 +9,9 @@ This block is used to display text.
 | `font` | `string` | Font description string for the desired font, in the format of `"[FAMILY-LIST] [STYLE-OPTIONS] [SIZE] [VARIATIONS]"`.<br>  For more information on font descriptions, see [pango documentation](https://developer.gnome.org/pango/stable/pango-Fonts.html#pango-font-description-from-string).<br>  > *To find a font family's name, try `fc-list` in a terminal.* | `font: Arial Bold 10` |
 | `color` | `Color` | Text color. | `color: Color(r: 1.0, g: 1.0, b: 1.0, a: 1.0)` |
 | `dimensions` | `Dimensions` | Desired text dimensions.  This means minimum and maximum width and height of the block (in pixels).<br> > *See notes below for more information on this behavior.* | `dimensions: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
+| `dimensions_image_hint` | `Dimensions` | Optional: desired text dimensions when an image type of hint present. | `dimensions_image_hint: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
+| `dimensions_image_app` | `Dimensions` | Optional: desired text dimensions when an image type of app is present. | `dimensions_image_app: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
+| `dimensions_image_both` | `Dimensions` | Optional: desired text dimensions when both app image and an image type of app is present. | `dimensions_image_both: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
 
 ## Additional Information
 ### Dimensions Behavior
