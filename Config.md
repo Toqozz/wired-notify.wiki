@@ -21,7 +21,7 @@ Each block has 5 properties, all of which are mandatory:
 | `parent` | The name of the block that should be this block's parent. |
 | `hook`   | Represents where this block should be joined to the parent block.<br>`parent_anchor`: Where to attach on the parent (`TL, TM, TR, MR, BR, BM, BL, ML`).<br>`self_anchor`: Where to attach on this block (`TL, TM, TR, MR, BR, BM, BL, ML`). |
 | `offset` | An x, y offset applied to the block position post-hook. |
-| `params` | Decides which type of block this should be.  See (SOMETHING HERE) for block types. |
+| `params` | Decides which type of block this should be.  See the sidebar for block types. |
 
 A basic layout configuration could consist of as little as 3 blocks:
 - A `NotificationBlock`, the base block for all notifications, which configures properties such as the notification background and its position.
