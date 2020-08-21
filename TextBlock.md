@@ -13,9 +13,10 @@ This block is used to display text.
 ## Optional Properties
 | Name | Type | Description | Example |
 | :--- | :--- | :---        | :---    |
-| `dimensions_image_hint` | `Dimensions` | Optional: desired text dimensions when an image type of hint present. | `dimensions_image_hint: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
-| `dimensions_image_app` | `Dimensions` | Optional: desired text dimensions when an image type of app is present. | `dimensions_image_app: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
-| `dimensions_image_both` | `Dimensions` | Optional: desired text dimensions when both app image and an image type of app is present. | `dimensions_image_both: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
+| `dimensions_image_hint` | `Dimensions` | Desired text dimensions when an image type of hint present.<br>  <sup>*Default: use `dimensions`*</sup> | `dimensions_image_hint: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
+| `dimensions_image_app` | `Dimensions` | Desired text dimensions when an image type of app is present.<br>  <sup>*Default: use `dimensions`*</sup> | `dimensions_image_app: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
+| `dimensions_image_both` | `Dimensions` | Desired text dimensions when both app image and an image type of app is present.<br>  <sup>*Default: use `dimensions`*</sup> | `dimensions_image_both: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
+| `ellipsize` | `EllipsizeMode` | Determines which part of the string should be trimmed when it exceeds its maximum width.<br>  Either `Start`, `Middle`, `End`, or `None`.<br>  <sup>*Default: `Middle`*</sup> | `ellipsize: Middle` |
 
 ## Additional Information
 ### Dimensions Behavior
