@@ -19,4 +19,4 @@ This is the base block used for the notification background and its positioning.
 | `border_color_critical` | `Color` | The border color for notifications of critical urgency.  I'm not sure which applications use this. | `border_color_critical: Color(hex: "#fb4934")` |
 | `border_color_paused` | `Color` | The border color for notifications that are paused by wired.  Set the pause shortcut in `ShortcutsConfig`(LINK HERE). | `border_color_paused: Color(hex: "fabd2f")` |
 
-![Notification block demo](https://github.com/Toqozz/wired-notify/blob/master/readme_stuff/notification_block_demo.gif)
+![Notification block demo](https://github.com/Toqozz/wired-notify/blob/master/readme_stuff/notification_block.gif)
