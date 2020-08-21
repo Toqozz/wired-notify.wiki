@@ -6,9 +6,9 @@ This block is used to display text.
 | :--- | :--- | :---        | :---    |
 | `padding` | `Padding` | Padding around the block, which is applied **before** hooking. | `padding: Padding(left: 7.0, right: 7.0, top: 7.0, bottom: 7.0` |
 | `text` | `string` | Text to display in this text block.  `%s` will be substituted with the summary text, and `%b` with the body text. | `text: "%s"` |
-| `font` | `string` | Font description string for the desired font, in the format of `"[FAMILY-LIST] [STYLE-OPTIONS] [SIZE] [VARIATIONS]"`.<br>  For more information on font descriptions, see [pango documentation](https://developer.gnome.org/pango/stable/pango-Fonts.html#pango-font-description-from-string).<br>  <sup>> *To find a font family's name, try `fc-list` in a terminal.*</sup> | `font: Arial Bold 10` |
+| `font` | `string` | Font description string for the desired font, in the format of `"[FAMILY-LIST] [STYLE-OPTIONS] [SIZE] [VARIATIONS]"`.<br>  <sup>*For more information on font descriptions, see [pango documentation](https://developer.gnome.org/pango/stable/pango-Fonts.html#pango-font-description-from-string).*<br> *> To find a font family's name, try `fc-list` in a terminal.*</sup> | `font: "Arial Bold 10"` |
 | `color` | `Color` | Text color. | `color: Color(hex: "#ebdbb2")` |
-| `dimensions` | `Dimensions` | Desired text dimensions.  This means minimum and maximum width and height of the block (in pixels).<br> <sup>> *See notes below for more information on this behavior.*</sup> | `dimensions: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
+| `dimensions` | `Dimensions` | Desired text dimensions.  This means minimum and maximum width and height of the block (in pixels).<br> <sup> *See notes below for more information on this behavior.*</sup> | `dimensions: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
 
 ## Optional Properties
 | Name | Type | Description | Example |
