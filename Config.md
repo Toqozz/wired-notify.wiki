@@ -16,7 +16,7 @@ Wired looks for a config file in the following locations:
 | `max_notifications` | `int` | Maximum number of notifications shown at any one time.  A value of `0` means there is no limit. | `max_notifications: 0` |
 | `timeout` | `int` | The default timeout, in milliseconds, for notifications that don't have an initial timeout set.  1000ms = 1s. | `timeout: 10000` |
 | `poll_interval` | `int` | The update rate, in milliseconds.  This decides how often notifications update, including how often they redraw (if required).  16ms ~= 60hz | `poll_interval: 16` |
-| `shortcuts` | `ShortcutsConfig` | Configuration for preset shortcuts.  See [the shortcuts config page]() for more information. | See [shortcuts page] |
+| `shortcuts` | `ShortcutsConfig` | Configuration for preset shortcuts.  See [the shortcuts config page](https://github.com/Toqozz/wired-notify/wiki/Shortcuts) for more information. | See [shortcuts page](https://github.com/Toqozz/wired-notify/wiki/Shortcuts). |
 
 ## Optional Properties
 | Name | Type | Description | Example |
