@@ -1,5 +1,5 @@
 # Blocks
-- [Basic Information on Blocks](https://github.com/Toqozz/wired-notify/wiki/Blocks)
+- [Base Information on Blocks](https://github.com/Toqozz/wired-notify/wiki/Blocks)
 - [NotificationBlock](https://github.com/Toqozz/wired-notify/wiki/NotificationBlock)
 - [ImageBlock](https://github.com/Toqozz/wired-notify/wiki/ImageBlock)
 - [TextBlock](https://github.com/Toqozz/wired-notify/wiki/TextBlock)
