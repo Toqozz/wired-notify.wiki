@@ -16,3 +16,5 @@ Since they're just mouse buttons, all these shortcuts are `int`s, described by t
 | `notification_closeall` | `int` | Closes all current notifications. | `notification_closeall: 3` |
 | `notification_pause` | `int` | Pauses the selected notification. | `notification_pause: 2` |
 | `notification_url` | `int` | Searches for a URL in the notification body, and opens it in the default browser if one is found. | `notification_url: 8` |
+
+TODO: example
