@@ -20,10 +20,8 @@ First of all, let's create the file for our block.  For the purposes of this tut
 
 ```sh
 $ ls
-src Cargo.toml
-TODO: real ls
-# Blocks go in /src/rendering/blocks/
-$ touch ./src/rendering/blocks/text_block_demo.rs
+Cargo.lock  Cargo.toml  LICENSE  README.md  readme_stuff  src  target  wired_derive  wired.ron
+$ touch ./src/rendering/blocks/text_block_demo.rs    # Blocks go in /src/rendering/blocks/
 ```
 
 Each block should have a `Properties` struct which defines both config parameters and internal state.  This struct must implement `Debug`, `Deserialize`, and `Clone`.
@@ -76,7 +74,8 @@ use crate::config::Config;
 impl DrawableLayoutElement for TextBlockDemoParameters {
     fn predict_rect_and_init(&mut self, hook: &Hook, offset: &Vec2, parent_rect: &Rect, window: &NotifyWindow) -> Rect {
         // Replace our text in the config with notification text.
-        // TODO: this has a bug.  fix the bug in the main version and mention it here.
+        // This has a bug, so don't use it in production.
+        // See https://github.com/Toqozz/wired-notify/blob/master/src/rendering/blocks/text_block.rs for details.
         let text = self.text.clone().replace("%s", &window.notification.summary).replace("%b", &window.notification.body);
 
         // Every window has a text render component attached, to help with some text operations: https://github.com/Toqozz/wired-notify/blob/master/src/rendering/text.rs
@@ -109,13 +108,8 @@ impl DrawableLayoutElement for TextBlockDemoParameters {
 
         // Text is rendered starting from the top left hand corner of the provided position.  Since our rect has padding applied, we need
         // to add that padding to actually draw with padding.
-        // In the future maybe there should be a `paint_padded()` or something which does this for you.
-        // TODO: add paint_padded.
-        pos.x += self.padding.left;
-        pos.y += self.padding.top;
-        window.text.paint(&window.context, &pos, &self.color);
-        pos.x -= self.padding.left;
-        pas.y -= self.padding.top;
+        // `paint_padded()` does this work for you.
+        window.text.paint_padded(&window.context, &pos, &self.color, &self.padding);
 
         rect.set_xy(pos.x, pos.y);
         rect
