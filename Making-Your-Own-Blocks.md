@@ -117,4 +117,8 @@ impl DrawableLayoutElement for TextBlockDemoParameters {
 }
 ```
 
-TODO: talk about how the layout engine works
+## Using It
+- talk about adding block to the enum and stuff
+- config
+
+TODO: talk about how the layout engine works?
