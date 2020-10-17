@@ -1,0 +1,20 @@
+# Index
+
+## Config & Block Information
+Config location and properties:
+- [Config](https://github.com/Toqozz/wired-notify/wiki/Config)
+
+Layout can be confusing, see this for some information on layout and block configuration:
+- [Base Information on Blocks](https://github.com/Toqozz/wired-notify/wiki/Blocks)
+
+These are all the blocks in the current master build of Wired, which you can configure and use in your layouts:
+- [NotificationBlock](https://github.com/Toqozz/wired-notify/wiki/NotificationBlock)
+- [ImageBlock](https://github.com/Toqozz/wired-notify/wiki/ImageBlock)
+- [TextBlock](https://github.com/Toqozz/wired-notify/wiki/TextBlock)
+- [ScrollingTextBlock](https://github.com/Toqozz/wired-notify/wiki/ScrollingTextBlock)
+
+Wired has some shortcuts which can be configured:
+- [Shortcuts](https://github.com/Toqozz/wired-notify/wiki/Shortcuts)
+
+## Developers
+- [Making Your Own Blocks](https://github.com/Toqozz/wired-notify/wiki/Making-Your-Own-Blocks)
