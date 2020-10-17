@@ -31,14 +31,20 @@ Each block should have a `Properties` struct which defines both config parameter
 
 use serde::Deserialize;
 use crate::config::{Padding, Color};
-use crate::maths_utility::Vec2;
+
+// A custom struct for these parameters will make things clearer in configuration.
+#[derive(Debug, Deserialize, Clone)]
+pub struct WidthHeight {
+    width: i32,
+    height: i32,
+}
 
 #[derive(Debug, Deserialize, Clone)]
 pub struct TextBlockDemoParameters {
     pub padding: Padding,
     pub text: String,
     pub font: String,
-    pub dimensions: Vec2,
+    pub dimensions: WidthHeight,
     pub color: Color,
 
     // Cached property example.
@@ -78,11 +84,10 @@ impl DrawableLayoutElement for TextBlockDemoParameters {
         // See https://github.com/Toqozz/wired-notify/blob/master/src/rendering/blocks/text_block.rs for details.
         let text = self.text.clone().replace("%s", &window.notification.summary).replace("%b", &window.notification.body);
 
-        // Every window has a text render component attached, to help with some text operations: https://github.com/Toqozz/wired-notify/blob/master/src/rendering/text.rs
-        // TODO: double check this typechecks correctly, specifically dimensions.
-        window.text.set_text(&text, &self.font, &self.dimensions.x(), &self.dimensions.y(), &EllipsizeMode::default());
+        // Every window has a text render component attached to help with some text operations: https://github.com/Toqozz/wired-notify/blob/master/src/rendering/text.rs
+        window.text.set_text(&text, &self.font, self.dimensions.width, self.dimensions.height, &EllipsizeMode::default());
         // Get the rect surrounding this text, plus padding.
-        let mut rect = window.text.get_sized_padded_rect(&self.padding, &self.dimensions.x(), &self.dimensions.y());
+        let mut rect = window.text.get_sized_padded_rect(&self.padding, &self.dimensions.width, &self.dimensions.height);
         
         // Cache the text, so we don't have to do string replacement every iteration.
         self.real_text = text;
@@ -100,10 +105,10 @@ impl DrawableLayoutElement for TextBlockDemoParameters {
         // All drawing from this point should draw over the background.
         window.context.set_operator(cairo::Operator::Over);
 
-        window.text.set_text(&self.real_text, &self.font, &self.dimensions.x(), &self.dimensions.y(), &EllipsizeMode::default());
+        window.text.set_text(&self.real_text, &self.font, &self.dimensions.width, &self.dimensions.height as i32, &EllipsizeMode::default());
 
         // Since our rect doesn't update or move, it would be more efficient to cache this rect and just use that, but we're lazy.
-        let mut rect = window.text.get_sized_padded_rect(&self.padding, &self.dimensions.x(), &self.dimensions.y());
+        let mut rect = window.text.get_sized_padded_rect(&self.padding, &self.dimensions.width, &self.dimensions.height);
         let mut pos = LayoutBlock::find_anchor_pos(hook, offset, parent_rect, &rect);
 
         // Text is rendered starting from the top left hand corner of the provided position.  Since our rect has padding applied, we need
@@ -118,7 +123,103 @@ impl DrawableLayoutElement for TextBlockDemoParameters {
 ```
 
 ## Using It
-- talk about adding block to the enum and stuff
-- config
+To be able to use our block, we first have to tell Wired about it.  This is pretty straightforward, and should hopefully be automated in the future.
+
+Firstly, in `src/rendering/blocks/mod.rs`, add we add an export for our new block so our other source can access it:
+```rust
+pub mod notification_block;
+pub mod text_block;
+pub mod scrolling_text_block;
+pub mod image_block;
+
+pub mod text_block_demo;  // same as the name of our file: text_block_demo.rs
+```
+
+Then, in [`layout.rs`](https://github.com/Toqozz/wired-notify/blob/master/src/rendering/layout.rs), we import the parameters struct we made before:
+
+```rust
+use crate::{
+    rendering::blocks::{
+        notification_block::NotificationBlockParameters,
+        text_block::TextBlockParameters,
+        scrolling_text_block::ScrollingTextBlockParameters,
+        image_block::ImageBlockParameters,
+
+        text_block_demo::TextBlockDemoParameters,
+    },
+    ...
+};
+```
+
+Then find the `LayoutElement` enum and add a new entry:
+
+```rust
+pub enum LayoutElement {
+    NotificationBlock(NotificationBlockParameters),
+    TextBlock(TextBlockParameters),
+    ScrollingTextBlock(ScrollingTextBlockParameters),
+    ImageBlock(ImageBlockParameters),
+
+    TextBlockDemo(TextBlockDemoParameters),
+}
+```
+
+Lastly, compile and run so we can use our new block:
+
+```sh
+$ cargo run
+   Compiling wired v0.8.0 (/home/toqoz/code/rust/wired)
+    Finished dev [unoptimized + debuginfo] target(s) in 4.51s
+     Running `target/debug/wired`
+In queue for notification bus name -- is another notification daemon running?
+```
+
+If you get `In queue for notification bus name -- is another notification daemon running?`, you need to close the existing notification daemon:
+
+```sh
+In queue for notification bus name -- is another notification daemon running?
+^C
+$ pkill wired
+$ cargo run
+    Finished dev [unoptimized + debuginfo] target(s) in 0.06s
+     Running `target/debug/wired`
+Acquired notification bus name.
+Name acquired.
+```
+
+Now you can use your new block just like any other!
+
+```ron
+// ~/.config/wired/wired.ron
+
+...
+layout_blocks: [
+    (
+        name: "root",
+        parent: "",
+        hook: Hook(parent_anchor: TL, self_anchor: TL),
+        offset: Vec2(x: 7.0, y: 7.0),
+        params: NotificationBlock((
+            ...
+        )),
+    ),
+
+    (
+        name: "summary",
+        parent: "root",
+        hook: Hook(parent_anchor: TL, self_anchor: TL),
+        offset: Vec2(x: 0.0, y: 0.0),
+        params: TextBlockDemo((
+            text: "%s",
+            font: "Arial Bold 10",
+            color: Color(hex: "#ebdbb2"),
+            padding: Padding(left: 20.0, right: 20.0, top: 20.0, bottom: 20.0),
+            dimensions: (width: 50.0, height: 150.0),   // struct names are optionally omitted in config.
+        )),
+    ),
+    ...
+],
+...
+```
 
 TODO: talk about how the layout engine works?
