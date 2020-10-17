@@ -229,3 +229,8 @@ $ notify-send "Just the summary."
 ```
 
 ![Demo Reveal](https://raw.githubusercontent.com/Toqozz/wired-notify/master/readme_stuff/text_block_ellipsize_middle.png)
+
+---
+
+## Pull Requests
+I'm looking to merge most block pull requests; if you make something cool, share it!  You might be asked to create a documentation page similar to the ones seen in the [wiki](https://github.com/Toqozz/wired-notify/wiki/NotificationBlock).
