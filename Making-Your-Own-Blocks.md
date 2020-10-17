@@ -222,4 +222,10 @@ layout_blocks: [
 ...
 ```
 
-TODO: talk about how the layout engine works?
+We're done!
+
+```sh
+$ notify-send "Just the summary."
+```
+
+![Demo Reveal](https://raw.githubusercontent.com/Toqozz/wired-notify/master/readme_stuff/text_block_ellipsize_middle.png)
