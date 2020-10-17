@@ -214,7 +214,7 @@ layout_blocks: [
             font: "Arial Bold 10",
             color: Color(hex: "#ebdbb2"),
             padding: Padding(left: 20.0, right: 20.0, top: 20.0, bottom: 20.0),
-            dimensions: (width: 50.0, height: 150.0),   // struct names are optionally omitted in config.
+            dimensions: (width: 150.0, height: 50.0),   // struct names are optionally omitted in config.
         )),
     ),
     ...
