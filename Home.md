@@ -1,3 +1,5 @@
+# Index
+
 ## Config & Block Information
 Config location and properties:
 - [Config](https://github.com/Toqozz/wired-notify/wiki/Config)
