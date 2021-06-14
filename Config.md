@@ -21,7 +21,7 @@ Wired looks for a config file in the following locations:
 ## Optional Properties
 | Name | Type | Description | Example |
 | :--- | :--- | :---        | :---    |
-| `replacing_enabled` | `bool` | Enable/disable replacement of notifications.  If this is disabled, replacement requests will just send a new notification.  This is a useful toggle if you want to see *all* notifications no matter what, or just don't like how a particular app decides to replace.  Pidgin, for example, will only show the latest message from each contact, instead of sending a new one for each message.<br> <sup>*Default: `true`*</sup> | `replacing_enabled: true` |
+| `replacing_enabled` | `bool` | Enable/disable replacement functionality.  If this is disabled, replacement requests will just send a new notification.  As an example, with `replacing_enabled: true`, Pidgin will only show the latest message from each contact, instead of sending a new one for each message.<br> <sup>*Default: `true`*</sup> | `replacing_enabled: true` |
 | `debug` | `bool` | Enable/disable debug rendering.<br> <sup>*Default: `false`*</sup> | `debug: false` |
 | `debug_color` | `Color` | Primary color for debug rectangles.<br> <sup>*Default: `Color(r: 0.0, g: 1.0, b: 0.0, a: 1.0)`*</sup> | `debug_color: Color(r: 0.0, g: 1.0, b: 0.0, a: 1.0)` |
 | `debug_color_alt` | `Color` | Secondary color for debug rectangles.<br> <sup>*Default: `Color(r: 1.0, g: 0.0, b: 0.0, a: 1.0)`*</sup> | `debug_color_alt: Color(r: 1.0, g: 0.0, b: 0.0, a: 1.0)` |
