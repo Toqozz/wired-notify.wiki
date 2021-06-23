@@ -13,6 +13,7 @@ This block is used to display text.
 ## Optional Properties
 | Name | Type | Description | Example |
 | :--- | :--- | :---        | :---    |
+| `color_hovered` | `Color` | The text color that should be used while the mouse is hovered over this block.<br>  <sup>*Default: use `color`*</sup> | `color_hovered: Color(hex: "#fbf1c7")` |
 | `dimensions_image_hint` | `Dimensions` | Desired text dimensions when an image type of hint present.<br>  <sup>*Default: use `dimensions`*</sup> | `dimensions_image_hint: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
 | `dimensions_image_app` | `Dimensions` | Desired text dimensions when an image type of app is present.<br>  <sup>*Default: use `dimensions`*</sup> | `dimensions_image_app: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
 | `dimensions_image_both` | `Dimensions` | Desired text dimensions when both app image and hint image is present.<br>  <sup>*Default: use `dimensions`*</sup> | `dimensions_image_both: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
