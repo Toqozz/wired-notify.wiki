@@ -17,8 +17,8 @@ This block is used provide a clickable button that performs some action (more ac
 ## Optional Properties
 | Name | Type | Description | Example |
 | :--- | :--- | :---        | :---    |
-| `text_color_hovered` | `Color` | The text color that should be used while the mouse is hovered over this block. | `text_color_hovered: Color(hex: "#fbf1c7")` |
-| `border_color_hovered` | `Color` | The border color that should be used while the mouse is hovered over this block. | `border_color_hovered: Color(hex: "#fbf1c7")` |
-| `background_color_hovered` | `Color` | The background color that should be used while the mouse is hovered over this block. | `background_color_hovered: Color(hex: "#fbf1c7")` |
+| `text_color_hovered` | `Color` | The text color that should be used while the mouse is hovered over this block.<br>  <sup>*Default: use `text_color`*</sup> | `text_color_hovered: Color(hex: "#fbf1c7")` |
+| `border_color_hovered` | `Color` | The border color that should be used while the mouse is hovered over this block.<br>  <sup>*Default: use `border_color`*</sup> | `border_color_hovered: Color(hex: "#fbf1c7")` |
+| `background_color_hovered` | `Color` | The background color that should be used while the mouse is hovered over this block.<br>  <sup>*Default: use `background_color`*</sup> | `background_color_hovered: Color(hex: "#fbf1c7")` |
 | `ellipsize` | `EllipsizeMode` | Determines which part of the string should be trimmed when it exceeds its maximum width.<br>  Either `Start`, `Middle`, `End`, or `None`.<br>  <sup>*Default: `Middle`*</sup> | `ellipsize: Middle` |
 | `render_when_empty` | `bool` | If this is set to false and no text is present, rendering the block will be skipped entirely.  Set this to `true` if you want to maintain padding, even when the block is empty.<br> <sup>*Default: `false`*</sup> | `render_when_empty: false` |
