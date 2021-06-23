@@ -17,6 +17,7 @@ This block displays text that scrolls horizontally if it is longer than a maximu
 ## Optional Properties
 | Name | Type | Description | Example |
 | :--- | :--- | :---        | :---    |
+| `color_hovered` | `Color` | The text color that should be used while the mouse is hovered over this block.<br>  <sup>*Default: use `color`*</sup> | `color_hovered: Color(hex: "#fbf1c7")` |
 | `width_image_hint` | `MinMax` | Desired width when an image of type hint is present.<br> <sup>*Default: use `width`*</sup> | `width_image_hint: (min: 150, max: 250)` |
 | `width_image_app`  | `MinMax` | Desired width when an image of type app is present.<br> <sup>*Default: use `width`*</sup> | `width_image_app: (min: 150, max: 250)` |
 | `width_image_both` | `MinMax` | Desired width when both app image and hint image is present.<br> <sup>*Default: use `width`*</sup> | `width_image_both: (min: 150, max: 250)` |
