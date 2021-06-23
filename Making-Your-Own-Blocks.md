@@ -53,18 +53,25 @@ pub struct TextBlockDemoParameters {
 }
 ```
 
-To add Wired behavior to the block, we need to implement the `DrawableLayoutElement` trait, which has 3 methods:
+To add Wired behavior to the block, we need to implement the `DrawableLayoutElement` trait, which has 2 required methods, and 3 optional methods:
 
 ```rust
 use crate::maths_utility::{Vec2, Rect};
 use crate::rendering::layout::{DrawableLayoutElement, Hook};
 
 impl DrawableLayoutElement for TextBlockDemoParameters {
+    // Required
     fn predict_rect_and_init(&mut self, hook: &Hook, offset: &Vec2, parent_rect: &Rect, window: &NotifyWindow) -> Rect {
     }
     fn draw(&self, hook: &Hook, offset: &Vec2, parent_rect: &Rect, window: &NotifyWindow) -> Rect {
     }
+
+    // Optional
     fn update(&mut self, delta_time: Duration, window: &NotifyWindow) -> bool {
+    }
+    fn clicked(&mut self, _window: &NotifyWindow) -> bool {
+    }
+    fn hovered(&mut self, _entered: bool, _window: &NotifyWindow) -> bool {
     }
 }
 ```
@@ -125,33 +132,26 @@ impl DrawableLayoutElement for TextBlockDemoParameters {
 ## Using It
 To be able to use our block, we first have to tell Wired about it.  This is pretty straightforward, and should hopefully be automated in the future.
 
-Firstly, in `src/rendering/blocks/mod.rs`, add we add an export for our new block so our other source can access it:
+Firstly, in `src/rendering/blocks/mod.rs`, add we add exports for our new block so our other source can access it:
 ```rust
 pub mod notification_block;
 pub mod text_block;
 pub mod scrolling_text_block;
 pub mod image_block;
+pub mod button_block;
 
 pub mod text_block_demo;  // same as the name of our file: text_block_demo.rs
+
+pub use notification_block::*;
+pub use text_block::*;
+pub use scrolling_text_block::*;
+pub use image_block::*;
+pub use button_block::*;
+
+pub use text_block_demo::*;  // as above
 ```
 
-Then, in [`layout.rs`](https://github.com/Toqozz/wired-notify/blob/master/src/rendering/layout.rs), we import the parameters struct we made before:
-
-```rust
-use crate::{
-    rendering::blocks::{
-        notification_block::NotificationBlockParameters,
-        text_block::TextBlockParameters,
-        scrolling_text_block::ScrollingTextBlockParameters,
-        image_block::ImageBlockParameters,
-
-        text_block_demo::TextBlockDemoParameters,
-    },
-    ...
-};
-```
-
-Then find the `LayoutElement` enum and add a new entry:
+Then, in [`layout.rs`](https://github.com/Toqozz/wired-notify/blob/master/src/rendering/layout.rs), we find the `LayoutElement` enum and add a new entry:
 
 ```rust
 pub enum LayoutElement {
@@ -184,7 +184,7 @@ $ cargo run
     Finished dev [unoptimized + debuginfo] target(s) in 0.06s
      Running `target/debug/wired`
 Acquired notification bus name.
-Name acquired.
+DBus Init Success.
 ```
 
 Now you can use your new block just like any other!
