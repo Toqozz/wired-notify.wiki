@@ -12,6 +12,7 @@ These are all the blocks in the current master build of Wired, which you can con
 - [ImageBlock](https://github.com/Toqozz/wired-notify/wiki/ImageBlock)
 - [TextBlock](https://github.com/Toqozz/wired-notify/wiki/TextBlock)
 - [ScrollingTextBlock](https://github.com/Toqozz/wired-notify/wiki/ScrollingTextBlock)
+- [ButtonBlock](https://github.com/Toqozz/wired-notify/wiki/ButtonBlock)
 
 Wired has some shortcuts which can be configured:
 - [Shortcuts](https://github.com/Toqozz/wired-notify/wiki/Shortcuts)
