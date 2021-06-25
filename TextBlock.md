@@ -18,7 +18,6 @@ This block is used to display text.
 | `dimensions_image_app` | `Dimensions` | Desired text dimensions when an image type of app is present.<br>  <sup>*Default: use `dimensions`*</sup> | `dimensions_image_app: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
 | `dimensions_image_both` | `Dimensions` | Desired text dimensions when both app image and hint image is present.<br>  <sup>*Default: use `dimensions`*</sup> | `dimensions_image_both: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
 | `ellipsize` | `EllipsizeMode` | Determines which part of the string should be trimmed when it exceeds its maximum width.<br>  Either `Start`, `Middle`, `End`, or `None`.<br>  <sup>*Default: `Middle`*</sup> | `ellipsize: Middle` |
-| `render_when_empty` | `bool` | If this is set to false and no text is present, rendering the block will be skipped entirely.  Set this to `true` if you want to maintain padding, even when the block is empty.<br> <sup>*Default: `false`*</sup> | `render_when_empty: false` |
 
 ## Additional Information
 ### Dimensions Behavior
