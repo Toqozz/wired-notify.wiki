@@ -131,7 +131,7 @@ layout_blocks: [
     ),
 ],
 ```
-![real notify debug](https://gihttps://github.com/Toqozz/wired-notify/wiki/ButtonBlock#required-propertiesthub.com/Toqozz/wired-notify/blob/master/readme_stuff/real_notify_debug.png)
+![real notify debug](https://github.com/Toqozz/wired-notify/blob/master/readme_stuff/real_notify_debug.png)
 
 Green borders represent **padded** layout blocks, and red borders represent **unpadded** layout blocks.
 
