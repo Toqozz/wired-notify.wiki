@@ -21,7 +21,6 @@ This block displays text that scrolls horizontally if it is longer than a maximu
 | `width_image_hint` | `MinMax` | Desired width when an image of type hint is present.<br> <sup>*Default: use `width`*</sup> | `width_image_hint: (min: 150, max: 250)` |
 | `width_image_app`  | `MinMax` | Desired width when an image of type app is present.<br> <sup>*Default: use `width`*</sup> | `width_image_app: (min: 150, max: 250)` |
 | `width_image_both` | `MinMax` | Desired width when both app image and hint image is present.<br> <sup>*Default: use `width`*</sup> | `width_image_both: (min: 150, max: 250)` |
-| `render_when_empty` | `bool`  | If this is set to false and no text is present, rendering the block will be skipped entirely.  Set this to `true` if you want to maintain padding, even when the block is empty.<br> <sup>*Default: `false`*</sup> | `render_when_empty: false` |
 
 ## Additional Information
 ### Width Behavior
