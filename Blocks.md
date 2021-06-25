@@ -1,8 +1,9 @@
 # Blocks
 Most wired configuration works in terms of blocks.  Each notification is comprised of a tree structure of blocks, where each block represents a visual part of the notification.
 
-Each block has 5 properties, all of which are mandatory:
+Each block has 6 properties, 5 of which are mandatory:
 
+### Mandatory
 | Property | Description |
 | -------- | ----------- |
 | `name`   | A user defined name. |
@@ -10,6 +11,11 @@ Each block has 5 properties, all of which are mandatory:
 | `hook`   | Represents where this block should be joined to the parent block.<br>`parent_anchor`: Where to attach on the parent (`TL, TM, TR, MR, BR, BM, BL, ML`).<br>`self_anchor`: Where to attach on this block (`TL, TM, TR, MR, BR, BM, BL, ML`). |
 | `offset` | An x, y offset applied to the block position post-hook. |
 | `params` | Decides which type of block this should be.  See the sidebar for block types. |
+
+### Optional
+| Property | Description |
+| -------- | ----------- |
+| `render_criteria` | A criteria for when this block should be drawn.<br>If a criteria is present in this list, but is missing from the notification, then this block will not be drawn.<br>See [below]() for more information. |
 
 A basic layout configuration could consist of as little as 3 blocks:
 - A `NotificationBlock`, the base block for all notifications, which configures properties such as the notification background and its position.
@@ -113,6 +119,8 @@ layout_blocks: [
         parent: "summary",
         hook: Hook(parent_hook: BL, self_hook: TL),
         offset: Vec2(x: 10.0, y: 0.0),
+        // This block is only rendered when both a Summary and a Body field exist in the notification.
+        render_criteria: [Summary, Body],
         params: ScrollingTextBlock((
             text: "%b",
             font: "Arial 30",
@@ -123,7 +131,7 @@ layout_blocks: [
     ),
 ],
 ```
-![real notify debug](https://github.com/Toqozz/wired-notify/blob/master/readme_stuff/real_notify_debug.png)
+![real notify debug](https://gihttps://github.com/Toqozz/wired-notify/wiki/ButtonBlock#required-propertiesthub.com/Toqozz/wired-notify/blob/master/readme_stuff/real_notify_debug.png)
 
 Green borders represent **padded** layout blocks, and red borders represent **unpadded** layout blocks.
 
@@ -134,3 +142,34 @@ The structure is as follows:
             - `TextBlock (body)` (hooked to `TextBlock (summary)` bottom left)
 
 Having not explained `offset`, I've added one to `TextBlock (body)` just to show what that might look like.
+
+---
+
+### Render Criteria
+Assigning a render criteria allows you to selectively choose when a block should be rendered or not.  For example, you usually don't want to render an image block if there is no image, or body text block if there is no body text.  In these cases, use `render_criteria`.
+
+| Criteria             | When This Criteria Is Present |
+| -------------------- | ----------------------------- |
+| `Summary`            | When the notification has some summary text (should always be true). |
+| `Body`               | When the notification has some body text (not guaranteed). |
+| `HintImage`          | When the notification has a hint image (Spotify album artwork, Discord profile picture). |
+| `AppImage`           | When the notification has an app image (program icon). |
+| `ActionDefault`      | When the notification has a default action. |
+| `ActionOther(idx)`   | When the notification has another action of index `idx`. See [ButtonBlock](https://github.com/Toqozz/wired-notify/wiki/ButtonBlock#required-properties) for more information. |
+
+As an example, in the above demo, if we only wanted to render the image block when an app image actually existed, we would do something like the following, for that block:
+```rust
+...
+(
+    name: "image",
+    parent: "root",
+    hook: Hook(parent_hook: TL, self_hook: TL),
+    offset: Vec2(x: 0.0, y: 0.0),
+    render_criteria: [AppImage],
+    params: ImageBlock((
+        image_type: App,
+        padding: Padding(left: 20.0, right: 20.0, top: 20.0, bottom: 20.0),
+        ...
+    )),
+),
+```
