@@ -165,7 +165,7 @@ As an example, in the above demo, if we only wanted to render the image block wh
     parent: "root",
     hook: Hook(parent_hook: TL, self_hook: TL),
     offset: Vec2(x: 0.0, y: 0.0),
-    render_criteria: [AppImage],
+    render_criteria: [AppImage],    // Only render this block when an AppImage is present.
     params: ImageBlock((
         image_type: App,
         padding: Padding(left: 20.0, right: 20.0, top: 20.0, bottom: 20.0),
