@@ -5,3 +5,4 @@
 - [TextBlock](https://github.com/Toqozz/wired-notify/wiki/TextBlock)
 - [ScrollingTextBlock](https://github.com/Toqozz/wired-notify/wiki/ScrollingTextBlock)
 - [ButtonBlock](https://github.com/Toqozz/wired-notify/wiki/ButtonBlock)
+- [ProgressBlock](https://github.com/Toqozz/wired-notify/wiki/ProgressBlock)
