@@ -21,6 +21,7 @@ This block displays text that scrolls horizontally if it is longer than a maximu
 | `width_image_hint` | `MinMax` | Desired width when an image of type hint is present.<br> <sup>*Default: use `width`*</sup> | `width_image_hint: (min: 150, max: 250)` |
 | `width_image_app`  | `MinMax` | Desired width when an image of type app is present.<br> <sup>*Default: use `width`*</sup> | `width_image_app: (min: 150, max: 250)` |
 | `width_image_both` | `MinMax` | Desired width when both app image and hint image is present.<br> <sup>*Default: use `width`*</sup> | `width_image_both: (min: 150, max: 250)` |
+| `backtrack_scroll_pos` | `bool` | Whether or not to re-calculate the scroll position when a notification is replaced.<br> <sup>*Default: `false`*</sup> | `backtrack_scroll_pos: true` |
 
 ## Additional Information
 ### Width Behavior
@@ -32,3 +33,10 @@ The `width*` properties have no affect on the actual text that is rendered.  The
 The `lhs_dist` and `rhs_dist` properties can be visualized by thinking of them as extra padding to either the left or right of the text, respectively.  These are useful for the practicality of scrolling notifications: if you want a notification that scrolls from right to left initially, then it's useful to have a small margin on the left side, or you might miss some initial portion of the text before you get time to look at it.
 
 // TODO: diagram
+
+### "Backtracking" Scroll Position
+This option was designed to fix one specific issue.  When a notification is replaced, it will re-draw from fresh, and its scroll position and direction will be reset.  This can be annoying when updating things that don't affect the text at all, e.g. a [progress bar](https://github.com/Toqozz/wired-notify/wiki/ProgressBlock).
+
+The way we calculate this is quite stubborn, and if you don't care, then this option should be left alone.  We basically run `update` on the block at a fixed interval until we catch up to where we were.  That can be quite a few iterations, depending on `poll_interval` -- luckily, the work is trivial.
+
+Actively looking for ways to work around this / do it more efficiently.
