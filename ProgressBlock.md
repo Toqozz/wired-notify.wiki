@@ -23,7 +23,7 @@ This block is used provide a clickable button that performs some action (more ac
 
 ## Additional Information
 ### Padding With Negative `width`/`height` Values
-When using the "match parent" sizing (setting width or height to a negative value), padding will apply **subtractively** rather than additively.  This is a bit counter intuitive, but the design intent is that the parent block you're matching probably has padding applied as well, and without this behavior matching the parent sizing wouldn't be very helpful.
+When using the "match parent" sizing (setting width or height to a negative value), padding will apply *subtractively* rather than *additively*.  This is a bit counter intuitive, but the design intent is that the parent block you're matching probably has padding applied as well, and without this behavior matching the parent sizing wouldn't be very helpful.
 
 ### Rounding + Border Behavior
 When trying to do "perfectly" rounded corners (i.e. when `rounding == <width or height>/2`), take note to take into account the border width when specifying `fill_rounding`.
