@@ -154,6 +154,8 @@ Assigning a render criteria allows you to selectively choose when a block should
 | `Body`               | When the notification has some body text (not guaranteed). |
 | `HintImage`          | When the notification has a hint image (Spotify album artwork, Discord profile picture). |
 | `AppImage`           | When the notification has an app image (program icon). |
+| `AppName`            | When the notification has some app name text ("Pidgin"). |
+| `Progress`           | When the notification has a progress hint. |
 | `ActionDefault`      | When the notification has a default action. |
 | `ActionOther(idx)`   | When the notification has another action of index `idx`. See [ButtonBlock](https://github.com/Toqozz/wired-notify/wiki/ButtonBlock#required-properties) for more information. |
 
