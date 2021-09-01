@@ -5,8 +5,8 @@ This block is used to display text.
 | Name | Type | Description | Example |
 | :--- | :--- | :---        | :---    |
 | `padding` | `Padding` | Padding around the block, which is applied **before** hooking. | `padding: Padding(left: 7.0, right: 7.0, top: 7.0, bottom: 7.0` |
-| `text` | `string` | Text to display in this text block.  `%s` will be substituted with the summary text, `%b` with the body text, `%n` with the name of the application, and `%t(<format>)` with the time the Wired saw the notification.<br>  <sup>*Supports [Pango Markup](https://developer.gnome.org/pango/stable/pango-Markup.html)*<br>*See [chrono documentation](https://docs.rs/chrono/0.4.19/chrono/format/strftime/index.html) for time format string details.*</sup> | `text: "%s"`<br>`text: "%t(%H:%M %P)"` |
-| `font` | `string` | Font description string for the desired font, in the format of `"[FAMILY-LIST] [STYLE-OPTIONS] [SIZE] [VARIATIONS]"`.<br>  <sup>*For more information on font descriptions, see [pango documentation](https://developer.gnome.org/pango/stable/pango-Fonts.html#pango-font-description-from-string).*<br> *> To find a font family's name, try `fc-list` in a terminal.*</sup> | `font: "Arial Bold 10"` |
+| `text` | `string` | Text to display in this text block.  `%s` will be substituted with the summary text, `%b` with the body text, `%n` with the name of the application, and `%t(<format>)` with the time the Wired saw the notification.<br>  <sup>*Supports [Pango Markup](https://docs.gtk.org/Pango/pango_markup.html)*<br>*See [chrono documentation](https://docs.rs/chrono/0.4.19/chrono/format/strftime/index.html) for time format string details.*</sup> | `text: "%s"`<br>`text: "%t(%H:%M %P)"` |
+| `font` | `string` | Font description string for the desired font, in the format of `"[FAMILY-LIST] [STYLE-OPTIONS] [SIZE] [VARIATIONS]"`.<br>  <sup>*For more information on font descriptions, see [pango documentation](https://docs.gtk.org/Pango/type_func.FontDescription.from_string.html).*<br> *> To find a font family's name, try `fc-list` in a terminal.*</sup> | `font: "Arial Bold 10"` |
 | `color` | `Color` | Text color. | `color: Color(hex: "#ebdbb2")` |
 | `dimensions` | `Dimensions` | Desired text dimensions.  This means minimum and maximum width and height of the block (in pixels).<br> <sup> *See notes below for more information on this behavior.*</sup> | `dimensions: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
 
@@ -23,13 +23,17 @@ This block is used to display text.
 ### Dimensions Behavior
 The way the minimum and maximum width and height of text blocks work is a bit unintuitive; sorry about that.
 
-The `max` fields are actually passed directly to Pango's [`layout_set_width()`](https://developer.gnome.org/pango/stable/pango-Layout-Objects.html#pango-layout-set-width) and [`layout_set_height()`](https://developer.gnome.org/pango/stable/pango-Layout-Objects.html#pango-layout-set-height) functions.  Their documentation explains the behavior in much more detail than I can here, but the cheat sheet is this:
+The `max` fields are actually passed directly to Pango's `layout_set_width()` and `layout_set_height()` functions.  Their [documentation](https://docs.gtk.org/Pango/class.Layout.html) explains the behavior in much more detail than I can here, but the cheat sheet is this:
 - A positive max width means that the text will be truncated to that pixel length.  Note that this truncation isn't always pixel exact; if you want a precisely sized text block, set `min` and `max` to the same value.
 - A max width of `-1` means that the text will not be truncated or wrapped at all.  This can produce some pretty long notifications.
 - A positive max height ultimately decides how many lines should be shown.  At least one line is always shown.
 - A negative max height does paragraph related stuff -- you probably don't want this for notifications.
 
+Useful resources:
+
 The `min` fields primarily exist to allow for precisely sized text block, and to give some more visual control.  For instance, you may want to set a min width so that particularly short notifications don't look ugly.
+
+Other useful resources: [`set_ellipsize`](https://docs.gtk.org/Pango/method.Layout.set_ellipsize.html), [`set_width`](https://docs.gtk.org/Pango/method.Layout.set_width.html), [`set_height`](https://docs.gtk.org/Pango/method.Layout.set_height.html)
 
 ---
 
