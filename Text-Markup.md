@@ -9,7 +9,7 @@ Wired itself supports a few markup tags for extracting relevant information from
 | `%b` | Replaced with the notification's body string. | `text: "%b"` |
 | `%t(<format>)` | Replaced with the time that wired saw the notification string.<br><sup>*See [chrono documentation](https://docs.rs/chrono/0.4.19/chrono/format/strftime/index.html) for time format string details.*</sup>  | `text: "%t(%H:%M %P)"` |
 | `%n` | Replaced with the name of the application that sent the notification. | `text = "%n"` |
-| `%i` | Replaced with the notification's summary string. | `text = "%s"` |
+| `%i` | Replaced with the notification's id. | `text = "%i"` |
 | `%a` | *Specific to `ButtonBlock`*<br>Replaced with the string corresponding to the button's action, if one exists. | `text = "%a"` |
 
 ## Pango Markup
