@@ -8,7 +8,7 @@ Each block has 6 properties, 5 of which are mandatory:
 | -------- | ----------- |
 | `name`   | A user defined name. |
 | `parent` | The name of the block that should be this block's parent. |
-| `hook`   | Represents where this block should be joined to the parent block.<br>`parent_anchor`: Where to attach on the parent (`TL, TM, TR, MR, BR, BM, BL, ML`).<br>`self_anchor`: Where to attach on this block (`TL, TM, TR, MR, BR, BM, BL, ML`). |
+| `hook`   | Represents where this block should be joined to the parent block.<br>`parent_anchor`: Where to attach on the parent (`TL, MT, TR, MR, BR, MB, BL, ML`).<br>`self_anchor`: Where to attach on this block (`TL, MT, TR, MR, BR, MB, BL, ML`). |
 | `offset` | An x, y offset applied to the block position post-hook. |
 | `params` | Decides which type of block this should be.  See the sidebar for block types. |
 
