@@ -1,5 +1,5 @@
 # ProgressBlock
-This block is used provide a clickable button that performs some action (more actions coming soon -- submit an issue if you have an idea).
+This block is used provide a progress bar that tracks the value of the `value` hint (if one exists).  See [this issue](https://github.com/Toqozz/wired-notify/issues/4) for more info.
 
 ## Required Properties
 | Name | Type | Description | Example |
