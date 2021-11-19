@@ -18,5 +18,8 @@ These are all the blocks in the current master build of Wired, which you can con
 Wired has some shortcuts which can be configured:
 - [Shortcuts](https://github.com/Toqozz/wired-notify/wiki/Shortcuts)
 
+Miscellaneous functionality, like notification tags, CLI, etc:
+- [Misc](https://github.com/Toqozz/wired-notify/wiki/Misc)
+
 ## Developers
 - [Making Your Own Blocks](https://github.com/Toqozz/wired-notify/wiki/Making-Your-Own-Blocks)
