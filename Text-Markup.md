@@ -8,9 +8,10 @@ Wired itself supports a few markup tags for extracting relevant information from
 | `%s` | Replaced with the notification's summary string. | `text: "%s"` |
 | `%b` | Replaced with the notification's body string. | `text: "%b"` |
 | `%t(<format>)` | Replaced with the time that wired saw the notification string.<br><sup>*See [chrono documentation](https://docs.rs/chrono/0.4.19/chrono/format/strftime/index.html) for time format string details.*</sup>  | `text: "%t(%H:%M %P)"` |
-| `%n` | Replaced with the name of the application that sent the notification. | `text = "%n"` |
-| `%i` | Replaced with the notification's id. | `text = "%i"` |
-| `%a` | *Specific to `ButtonBlock`*<br>Replaced with the string corresponding to the button's action, if one exists. | `text = "%a"` |
+| `%n` | Replaced with the name of the application that sent the notification. | `text: "%n"` |
+| `%i` | Replaced with the notification's id. | `text: "%i"` |
+| `%p` | Replaced with the notification's progress/percentage.  "None" if no progress present. | `text: %p%` |
+| `%a` | *Specific to `ButtonBlock`*<br>Replaced with the string corresponding to the button's action, if one exists. | `text: "%a"` |
 
 ## Pango Markup
 Beyond this, it's also possible to use [Pango Markup](https://docs.gtk.org/Pango/pango_markup.html) to format notification strings.  Using this, you can change a huge variety of things including text color, italics/bold/etc, positioning, and even fonts (I'm not sure changing fonts will actually work, but it should).
