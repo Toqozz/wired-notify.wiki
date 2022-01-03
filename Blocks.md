@@ -145,7 +145,7 @@ Having not explained `offset`, I've added one to `TextBlock (body)` just to show
 
 ---
 
-### Render Criteria
+### Render Criteria (and Render Anti Criteria)
 Assigning a render criteria allows you to selectively choose when a block should be rendered or not.  For example, you usually don't want to render an image block if there is no image, or body text block if there is no body text.  In these cases, use `render_criteria`.
 
 | Criteria             | When This Criteria Is Present |
@@ -175,3 +175,5 @@ As an example, in the above demo, if we only wanted to render the image block wh
     )),
 ),
 ```
+
+There is also `render_anti_criteria`, which does the opposite of `render_criteria`: it tells a block **not** to render if a specific criteria is present.  A prime use case for this is creating different layouts which draw under different conditions.  For example, a layout for when an image hint is present, and a layout for when one is not.  See [the default `wired.ron`](https://github.com/Toqozz/wired-notify/blob/master/wired.ron) for a concrete example.
