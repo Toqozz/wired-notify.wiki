@@ -20,6 +20,7 @@ Wired has some shortcuts which can be configured:
 
 Miscellaneous functionality, like notification tags, CLI, etc:
 - [Misc](https://github.com/Toqozz/wired-notify/wiki/Misc)
+- [Text Markup](https://github.com/Toqozz/wired-notify/wiki/Text-Markup)
 
 ## Developers
 - [Making Your Own Blocks](https://github.com/Toqozz/wired-notify/wiki/Making-Your-Own-Blocks)
