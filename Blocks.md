@@ -16,6 +16,7 @@ Each block has 6 properties, 5 of which are mandatory:
 | Property | Description |
 | -------- | ----------- |
 | `render_criteria` | A criteria for when this block should be drawn.<br>If a criteria is present in this list, but is missing from the notification, then this block will not be drawn.<br>See [below](https://github.com/Toqozz/wired-notify/wiki/Blocks#render-criteria) for more information. |
+| `render_anti_criteria` | A criteria for when this block should **not** be drawn.<br>If a criteria is present in this list, and is present in the notification, then this block will not be drawn.<br>See [below](https://github.com/Toqozz/wired-notify/wiki/Blocks#render-criteria) for more information. |
 
 A basic layout configuration could consist of as little as 3 blocks:
 - A `NotificationBlock`, the base block for all notifications, which configures properties such as the notification background and its position.
