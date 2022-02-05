@@ -1,5 +1,5 @@
 # ProgressBlock
-This block is used provide a progress bar that tracks the value of the `value` hint (if one exists).  See [this issue](https://github.com/Toqozz/wired-notify/issues/4) for more info.
+This block is used provide a progress bar that tracks the value of the `value` hint (if one exists).  For information on how to send the `value` hint, see [#Sending Progress Data](https://github.com/Toqozz/wired-notify/wiki/ProgressBlock/_edit#sending-progress-data)
 
 ## Required Properties
 | Name | Type | Description | Example |
@@ -22,6 +22,15 @@ This block is used provide a progress bar that tracks the value of the `value` h
 | `fill_color_hovered` | `Color` | The fill color that should be used while the mouse is hovered over this block.<br>  <sup>*Default: use `fill_color`*</sup> | `fill_color_hovered: Color(hex: "#fbf1c7")` |
 
 ## Additional Information
+### Sending Progress Data
+This block works by reading the the value hint, which you can send like the following:
+```sh
+notify-send -h int:value:<progress> "Working..." "I'm working on something."
+```
+Where <progress> is an integer from 0-100.
+
+*More information: https://github.com/Toqozz/wired-notify/issues/4*
+
 ### Padding With Negative `width`/`height` Values
 When using the "match parent" sizing (setting width or height to a negative value), padding will apply *subtractively* rather than *additively*.  This is a bit counter intuitive, but the design intent is that the parent block you're matching probably has padding applied as well, and without this behavior matching the parent sizing wouldn't be very helpful.
 
