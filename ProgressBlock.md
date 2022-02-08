@@ -1,5 +1,5 @@
 # ProgressBlock
-This block is used provide a progress bar that tracks the value of the `value` hint (if one exists).  For information on how to send the `value` hint, see [#Sending Progress Data](https://github.com/Toqozz/wired-notify/wiki/ProgressBlock/_edit#sending-progress-data)
+This block is used provide a progress bar that tracks the value of the `value` hint (if one exists).  For information on how to send the `value` hint, see [#Sending Progress Data](https://github.com/Toqozz/wired-notify/wiki/ProgressBlock#sending-progress-data)
 
 ## Required Properties
 | Name | Type | Description | Example |
