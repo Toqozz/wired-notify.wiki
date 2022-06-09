@@ -26,6 +26,7 @@ Wired looks for a config file in the following locations:
 | `replacing_resets_timeout` | `bool` | Whether a notification should reset its timeout when it is replaced.<br>No effect if `replacing_enabled` is `false`.<br> <sup>*Default: `false`*</sup> | `replacing_resets_timeout: false` |
 | `closing_enabled` | `bool` | Enable/disable closing functionality.<br>You can still close notifications yourself, apps just can't do it for you.<br> <sup>*Default: `true`*</sup> | `closing_enabled: true` |
 | `idle_threshold` | `int` | Wired will pause notifications if you are idle (no mouse or keyboard input) for longer than `idle_threshold` seconds.<br>Notifications are not automatically unpaused on wake, and will need to be manually cleared.<br> <sup>*Default: `None` (disabled)*</sup> | `idle_threshold: 3600` |
+| `focus_follows` | `FollowMode` | When a `NotificationBlock` has monitor: -1 (i.e. should follow active monitor, then what input should we use to determine the active monitor? | `focus_follows: Mouse`<br> `focus_follows: Window` |
 | `print_to_file` | `string` | Enable printing notification data to a file, which can be useful for scripting purposes.  The data is written as JSON.<br> <sup>*Default: `None` (disabled)*</sup> | `print_to_file: "/tmp/wired.log"` |
 | `debug` | `bool` | Enable/disable debug rendering.<BR> <sup>*Default: `false`*</sup> | `debug: false` |
 | `debug_color` | `Color` | Primary color for debug rectangles.<br> <sup>*Default: `Color(r: 0.0, g: 1.0, b: 0.0, a: 1.0)`*</sup> | `debug_color: Color(r: 0.0, g: 1.0, b: 0.0, a: 1.0)` |
