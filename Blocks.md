@@ -162,7 +162,7 @@ Assigning a render criteria allows you to selectively choose when a block should
 | `And([Criteria])`    | When all of the `[Criteria]` are present. | `And([Body, AppName("Pidgin")])` |
 | `Or([Criteria])`     | When at least one of the `[Criteria]` are present. | `Or([AppName("Pidgin"), AppName("Telegram")])` |
 
-A block will render as long as *at least one* of the `render_criteria` criteria matches, or if there are no render criteria.
+A block will render as long as ***at least one*** of the `render_criteria` criteria matches, or if there are no render criteria.
 
 As an example, in the above demo, if we only wanted to render the image block when an app image actually existed, we would do something like the following, for that block:
 ```rust
