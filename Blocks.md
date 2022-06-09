@@ -27,7 +27,7 @@ layout_blocks: [
     (
         name: "root",
         parent: "",
-        hook: Hook(parent_hook: TL, self_hook: TL),
+        hook: Hook(parent_anchor: TL, self_anchor: TL),
         offset: Vec2(x: 7.0, y: 7.0),
         params: NotificationBlock(( ... )),
     ),
@@ -36,7 +36,7 @@ layout_blocks: [
     (
         name: "summary",
         parent: "root",
-        hook: Hook(parent_hook: TL, self_hook: TL),
+        hook: Hook(parent_anchor: TL, self_anchor: TL),
         offset: Vec2(x: 0.0, y: 0.0),
         params: TextBlock((
             text: "%s",
@@ -48,7 +48,7 @@ layout_blocks: [
     (
         name: "body",
         parent: "summary",
-        hook: Hook(parent_hook: MR, self_hook: ML),
+        hook: Hook(parent_anchor: MR, self_anchor: ML),
         offset: Vec2(x: 0.0, y: 0.0),
         params: TextBlock((
             text: "%b",
@@ -67,7 +67,7 @@ So we have the root `NotificationBlock` which has a child `TextBlock` which has 
 
 We can position blocks pretty intuitively by just hooking things together.  This also allows us to have variable sized blocks, and most of the time, we don't even need to mess with offsets -- for spacing, most blocks have a padding setting, which does what it says.
 
-Also note that we can use the `self_hook` property to change which part of the block gets anchored to the `parent_hook`.  For example, we can use `(parent_hook: MR, self_hook: ML)` to vertically center this block to the right of the parent.
+Also note that we can use the `self_anchor` property to change which part of the block gets anchored to the `parent_anchor`.  For example, we can use `(parent_anchor: MR, self_anchor: ML)` to vertically center this block to the right of the parent.
 
 ---
 
@@ -80,7 +80,7 @@ layout_blocks: [
     (
         name: "root",
         parent: "",
-        hook: Hook(parent_hook: TL, self_hook: TL),
+        hook: Hook(parent_anchor: TL, self_anchor: TL),
         offset: Vec2(x: 7.0, y: 7.0),
         params: NotificationBlock((
             border_width: 3.0,
@@ -92,7 +92,7 @@ layout_blocks: [
     (
         name: "image",
         parent: "root",
-        hook: Hook(parent_hook: TL, self_hook: TL),
+        hook: Hook(parent_anchor: TL, self_anchor: TL),
         offset: Vec2(x: 0.0, y: 0.0),
         params: ImageBlock((
             image_type: App,
@@ -104,7 +104,7 @@ layout_blocks: [
     (
         name: "summary",
         parent: "image",
-        hook: Hook(parent_hook: TR, self_hook: TL),
+        hook: Hook(parent_anchor: TR, self_anchor: TL),
         offset: Vec2(x: 0.0, y: 0.0),
         params: TextBlock((
             text: "%s",
@@ -118,7 +118,7 @@ layout_blocks: [
     (
         name: "body",
         parent: "summary",
-        hook: Hook(parent_hook: BL, self_hook: TL),
+        hook: Hook(parent_anchor: BL, self_anchor: TL),
         offset: Vec2(x: 10.0, y: 0.0),
         // This block is only rendered when both a Summary and a Body field exist in the notification.
         render_criteria: [Summary, Body],
@@ -170,7 +170,7 @@ As an example, in the above demo, if we only wanted to render the image block wh
 (
     name: "image",
     parent: "root",
-    hook: Hook(parent_hook: TL, self_hook: TL),
+    hook: Hook(parent_anchor: TL, self_anchor: TL),
     offset: Vec2(x: 0.0, y: 0.0),
     render_criteria: [AppImage],    // Only render this block when an AppImage is present.
     params: ImageBlock((
