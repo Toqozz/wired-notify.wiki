@@ -152,7 +152,7 @@ Assigning a render criteria allows you to selectively choose when a block should
 | Criteria             | When This Criteria Is Present | Example |
 | -------------------- | ----------------------------- | ------- |
 | `Summary`            | When the notification has some summary text (should always be true). |
-| `Body`               | When the notification has some body text (not guaranteed). |
+| `Body`               | When the notification has some body text (not all notifications have body text). |
 | `HintImage`          | When the notification has a hint image (Spotify album artwork, Discord profile picture). |
 | `AppImage`           | When the notification has an app image (program icon). |
 | `AppName(name)`      | When the notification app name is the same as `name`. |
