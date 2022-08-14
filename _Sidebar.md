@@ -1,5 +1,7 @@
-# Blocks
-- [How Wired Layout Works](https://github.com/Toqozz/wired-notify/wiki/Blocks)
+# Index
+- [Config location and base options](https://github.com/Toqozz/wired-notify/wiki/Config)
+- [Useful tools to help you do things with Wired](https://github.com/Toqozz/wired-notify/wiki/Useful-tools-to-help-you-do-things-with-Wired)
+- [**How Wired Layout Works**](https://github.com/Toqozz/wired-notify/wiki/Blocks)
 - [NotificationBlock](https://github.com/Toqozz/wired-notify/wiki/NotificationBlock)
 - [ImageBlock](https://github.com/Toqozz/wired-notify/wiki/ImageBlock)
 - [TextBlock](https://github.com/Toqozz/wired-notify/wiki/TextBlock)
