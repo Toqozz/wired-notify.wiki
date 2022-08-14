@@ -5,7 +5,7 @@ Config location and base properties:
 - [Config](https://github.com/Toqozz/wired-notify/wiki/Config)
 
 Layout can be confusing, see this for some information on layout and block configuration:
-- [Base Information on Blocks](https://github.com/Toqozz/wired-notify/wiki/Blocks)
+- [How Wired Layout Works](https://github.com/Toqozz/wired-notify/wiki/Blocks)
 
 These are all the blocks in the current master build of Wired, which you can configure and use in your layouts:
 - [NotificationBlock](https://github.com/Toqozz/wired-notify/wiki/NotificationBlock)
