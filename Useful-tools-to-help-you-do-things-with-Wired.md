@@ -26,8 +26,10 @@ $ notify-send "Volume" --hint="string:wired-tag:volume" --hint="string:wired-not
 
 ## CLI
 Wired has a CLI which you can use to manually trigger shortcuts and a few other things.
+
 ```sh
 $ wired --help
+
 Usage:	wired [options]
 	IDX refers to the Nth most recent notification, unless it is prefixed
 	by 'id', in which case it refers to a notification via its ID.
@@ -35,12 +37,14 @@ Usage:	wired [options]
 
 Options:
     -h, --help          print this help menu
+    -z, --dnd [on|off]  enable/disable do not disturb mode
     -d, --drop [latest|all|IDX]
                         drop/close a notification
     -a, --action [latest|IDX]:[default|1|2|3]
                         execute a notification's action
     -s, --show N        show the last N notifications
     -r, --run           run the wired daemon
+    -v, --version       print the version of wired and leave
 ```
 
 ---
@@ -86,3 +90,5 @@ params: TextBlock((
 Note that markup is *only* available in config fields.  If a notification is sent that contains markup, you'll only get the plain text.
 
 ---
+
+## Do Not Disturb
