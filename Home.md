@@ -17,7 +17,7 @@ These are all the blocks in the current master build of Wired, which you can con
 - [ProgressBlock](https://github.com/Toqozz/wired-notify/wiki/ProgressBlock)
 
 Miscellaneous functionality, like notification tags, CLI, etc:
-- [Misc](https://github.com/Toqozz/wired-notify/wiki/Useful-tools-to-help-you-do-things-with-Wired)
+- [Useful tools to help you do things with Wired](https://github.com/Toqozz/wired-notify/wiki/Useful-tools-to-help-you-do-things-with-Wired)
 
 ## Developers
 - [Making Your Own Blocks](https://github.com/Toqozz/wired-notify/wiki/Making-Your-Own-Blocks)
