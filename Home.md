@@ -3,7 +3,6 @@
 ## Config & Block Information
 Config location and base properties:
 - [Config](https://github.com/Toqozz/wired-notify/wiki/Config)
-Wired has some shortcuts which can be configured:
 - [Shortcuts](https://github.com/Toqozz/wired-notify/wiki/Config#shortcuts)
 
 Layout can be confusing, see this for some information on layout and block configuration:
