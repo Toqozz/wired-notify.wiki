@@ -11,6 +11,17 @@ notify-send "Summary" "Body" --hint="string:wired-tag:tag_name"
 notify-send "Summary" "A different body" --hint="string:wired-tag:tag_name"
 ```
 
+## Notification Notes
+Notifications can also have "note" data associated with them.  Think of this like extra information you want to send the notification so that you can identify it.  E.g. on your volume notification, you might also want to attach a "mute" note so that you can have a different icon for mute.
+
+The usefulness of this is exclusively through [render criteria](https://github.com/Toqozz/wired-notify/wiki/Render-Criteria).
+
+```sh
+$ notify-send "Volume" --hint="string:wired-note:mute"
+# or maybe...
+$ notify-send "Volume" --hint="string:wired-tag:volume" --hint="string:wired-note:mute"
+```
+
 ---
 
 ## CLI
