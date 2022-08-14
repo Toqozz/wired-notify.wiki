@@ -92,3 +92,11 @@ Note that markup is *only* available in config fields.  If a notification is sen
 ---
 
 ## Do Not Disturb
+As you may have seen above, Wired has a DnD mode which basically just halts sending notifications until enabled again.
+
+```sh
+$ wired --dnd on
+$ wired --dnd off
+```
+
+You can use this in conjunction with `print_to_file` to retrieve the notifications you missed while you were away.  I don't plan on adding support for showing all the notifications missed once DnD has been turned off, but a script could do this easily.
