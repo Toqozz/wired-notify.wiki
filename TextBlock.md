@@ -18,6 +18,7 @@ This block is used to display text.
 | `dimensions_image_app` | `Dimensions` | Desired text dimensions when an image type of app is present.<br>  <sup>*Default: use `dimensions`*</sup> | `dimensions_image_app: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
 | `dimensions_image_both` | `Dimensions` | Desired text dimensions when both app image and hint image is present.<br>  <sup>*Default: use `dimensions`*</sup> | `dimensions_image_both: (width: (min: 50, max: 150), height: (min: 0, max: 0))` |
 | `ellipsize` | `EllipsizeMode` | Determines which part of the string should be trimmed when it exceeds its maximum width.<br>  Either `Start`, `Middle`, `End`, or `None`.<br>  <sup>*Default: `Middle`*</sup> | `ellipsize: Middle` |
+| `align` | `AlignMode` | Where the text should be aligned within its block.  Note that this only really useful if your `dimensions` are larger than the text.<br>  Either `Left`, `Center`, or `Right`.<br>  <sup>*Default: `Left`*</sup> | `align: Center` |
 
 ## Additional Information
 ### Dimensions Behavior
