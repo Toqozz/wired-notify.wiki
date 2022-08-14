@@ -7,6 +7,7 @@ Config location and base properties:
 
 Layout can be confusing, see this for some information on layout and block configuration:
 - [How Wired Layout Works](https://github.com/Toqozz/wired-notify/wiki/Blocks)
+- [Render Criteria](https://github.com/Toqozz/wired-notify/wiki/Render-Criteria)
 
 These are all the blocks in the current master build of Wired, which you can configure and use in your layouts:
 - [NotificationBlock](https://github.com/Toqozz/wired-notify/wiki/NotificationBlock)
