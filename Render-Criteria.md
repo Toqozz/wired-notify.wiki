@@ -1,4 +1,3 @@
-# Render Criteria
 Assigning a render criteria allows you to selectively choose when a block should be rendered or not.  For example, you usually don't want to render an image block if there is no image, or body text block if there is no body text.  In these cases, use `render_criteria`.
 
 | Criteria             | When This Criteria Is Present | Example |
