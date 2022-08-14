@@ -9,6 +9,9 @@ Assigning a render criteria allows you to selectively choose when a block should
 | `AppImage`           | When the notification has an app image (program icon). |
 | `AppName(name)`      | When the notification app name is the same as `name`. |
 | `Progress`           | When the notification has a progress hint. |
+| `Urgency(urgency)`   | When the notification urgency is the same as `urgency`.  Either `"low"`, `"normal"` or `"critical"`  | `Urgency("low")` |
+| `Tag(tag)`           | When the notification has the tag `tag`. | `Tag("music-notification")` |
+| `Note(note)`         | When the notification has the note `note`. | `Note("mute")` |
 | `ActionDefault`      | When the notification has a default action. |
 | `ActionOther(idx)`   | When the notification has another action of index `idx`. See [ButtonBlock](https://github.com/Toqozz/wired-notify/wiki/ButtonBlock#required-properties) for more information. |
 | `And([Criteria])`    | When all of the `[Criteria]` are present. | `And([Body, AppName("Pidgin")])` |
