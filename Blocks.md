@@ -1,4 +1,3 @@
-# Blocks
 Most wired configuration works in terms of blocks.  Each notification is comprised of a tree structure of blocks, where each block represents a visual part of the notification.
 
 Each block has 6 properties, 5 of which are mandatory:
