@@ -1,7 +1,7 @@
 # Index
 
 ## Config & Block Information
-Config location and properties:
+Config location and base properties:
 - [Config](https://github.com/Toqozz/wired-notify/wiki/Config)
 
 Layout can be confusing, see this for some information on layout and block configuration:
