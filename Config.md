@@ -15,7 +15,7 @@ Wired looks for a config file in the following locations:
 | :--- | :--- | :---        | :---    |
 | `max_notifications` | `int` | Maximum number of notifications shown at any one time.  A value of `0` means there is no limit. | `max_notifications: 0` |
 | `timeout` | `int` | The default timeout, in milliseconds, for notifications that don't have an initial timeout set.  1000ms = 1s. | `timeout: 10000` |
-| `poll_interval` | `int` | The update rate, in milliseconds.  This decides how often notifications update, including how often they redraw (if required).  16ms ~= 60hz | `poll_interval: 16` |
+| `poll_interval` | `int` | The update rate, in milliseconds, when notifications are present.  This decides how often notifications update, including how often they redraw (if required).  16ms ~= 60hz | `poll_interval: 16` |
 | `shortcuts` | `ShortcutsConfig` | Configuration for preset shortcuts.  See [the shortcuts config page](https://github.com/Toqozz/wired-notify/wiki/Shortcuts) for more information. | See [shortcuts page](https://github.com/Toqozz/wired-notify/wiki/Shortcuts). |
 
 ## Optional Properties
@@ -26,6 +26,7 @@ Wired looks for a config file in the following locations:
 | `replacing_resets_timeout` | `bool` | Whether a notification should reset its timeout when it is replaced.<br>No effect if `replacing_enabled` is `false`.<br> <sup>*Default: `false`*</sup> | `replacing_resets_timeout: false` |
 | `closing_enabled` | `bool` | Enable/disable closing functionality.<br>You can still close notifications yourself, apps just can't do it for you.<br> <sup>*Default: `true`*</sup> | `closing_enabled: true` |
 | `idle_threshold` | `int` | Wired will pause notifications if you are idle (no mouse or keyboard input) for longer than `idle_threshold` seconds.<br>Notifications are not automatically unpaused on wake, and will need to be manually cleared.<br> <sup>*Default: `None` (disabled)*</sup> | `idle_threshold: 3600` |
+| `idle_poll_interval` | `int` | The update rate, in milliseconds, **when no notifications are present**.  This mainly controls how often Wired polls to see if there's a new notification, so reducing this will reduce 'latency' of receiving first notifications.<br> <sup>*Default: `500`*</sup> | `idle_poll_interval: 500` |
 | `notifications_spawn_paused` | `bool` | Notifications will spawn paused, and have to be manually unpaused or cleared by the user, unless `unpause_on_input` is also set. | `notifications_spawn_paused: false` |
 | `unpause_on_input` | `bool` | Unpause  notifications when we receive any input after being idle for longer than 1 second.  Note that no distinction is made between manually paused notifications and idle paused/spawned notifications. | `unpause_on_input: false` |
 | `focus_follows` | `FollowMode` | When a `NotificationBlock` has monitor: -1 (i.e. should follow active monitor, then what input should we use to determine the active monitor? | `focus_follows: Mouse`<br> `focus_follows: Window` |
