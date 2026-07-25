@@ -15,8 +15,9 @@ This is the base block used for the notification background and its positioning.
 ## Optional Properties
 | Name | Type | Description | Example |
 | :--- | :--- | :---        | :---    |
+| `rounded_border_corners` | `bool` | Whether the outer border should be rounded or not.  Wired defaults to square outer borders because that's what most compositors expect, and we want shadows to look correct. | `rounded_border_corners: false` |
 | `border_color_low` | `Color` | The border color for notifications of a low urgency. Spotify uses this urgency level, for example. | `border_color_low: Color(r: 0.0, g: 0.0, b: 0.0, a: 0.0)` |
 | `border_color_critical` | `Color` | The border color for notifications of critical urgency.  I'm not sure which applications use this. | `border_color_critical: Color(hex: "#fb4934")` |
-| `border_color_paused` | `Color` | The border color for notifications that are paused by wired.  Set the pause shortcut in `ShortcutsConfig`(LINK HERE). | `border_color_paused: Color(hex: "fabd2f")` |
+| `border_color_paused` | `Color` | The border color for notifications that are paused by wired.  Set the pause shortcut in [`ShortcutsConfig`](https://github.com/Toqozz/wired-notify/wiki/Config#shortcuts). | `border_color_paused: Color(hex: "fabd2f")` |
 
 ![Notification block demo](https://github.com/Toqozz/wired-notify/blob/master/readme_stuff/notification_block.gif)
