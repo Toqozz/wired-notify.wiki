@@ -21,7 +21,8 @@ Wired looks for a config file in the following locations:
 ## Optional Properties
 | Name | Type | Description | Example |
 | :--- | :--- | :---        | :---    |
-| `history_length` | 'int` | How many notifications are kept in history.<br>Each notification is roughly 256 bytes (excluding buffers), so do the math there.<br> <sup>*Default: `10`*</sup> | `history_length: 10` |
+| `icon_theme` | `string` | The icon theme to use when matching named icons.<br> <sup>*Default: `"Adwaita"`*</sup> | `icon_theme: "Adwaita"` |
+| `history_length` | 'int` | How many notifications are kept in history.<br>Each notification is roughly 256 bytes (excluding buffers), so you can store heaps.<br> <sup>*Default: `10`*</sup> | `history_length: 10` |
 | `replacing_enabled` | `bool` | Enable/disable replacement functionality.<br>If this is disabled, replacement requests will just send a new notification.<br>E.g., with `replacing_enabled: true`, Pidgin will only show the latest message from each contact, instead of sending a new one for each message.<br> <sup>*Default: `true`*</sup> | `replacing_enabled: true` |
 | `replacing_resets_timeout` | `bool` | Whether a notification should reset its timeout when it is replaced.<br>No effect if `replacing_enabled` is `false`.<br> <sup>*Default: `false`*</sup> | `replacing_resets_timeout: false` |
 | `closing_enabled` | `bool` | Enable/disable closing functionality.<br>You can still close notifications yourself, apps just can't do it for you.<br> <sup>*Default: `true`*</sup> | `closing_enabled: true` |
