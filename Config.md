@@ -35,6 +35,8 @@ Wired looks for a config file in the following locations:
 | `print_to_file` | `string` | Enable printing notification data to a file, which can be useful for scripting purposes.  The data is written as JSON.<br> <sup>*Default: `None` (disabled)*</sup> | `print_to_file: "/tmp/wired.log"` |
 | `min_window_width` | `int` | Minimum window width.  This and `min_window_height` are used to create the base rect that the notification grows within.<br>The notification window will never be smaller than this.<br>A value of 1 means that the window will generally always resize with the notification, unless you have a 1x1 pixel notification.<BR> <sup>*Default: `1`*</sup> | `min_window_width: 1` |
 | `min_window_height` | `int` | Minimum window height (see above).<BR> <sup>*Default: `1`*</sup> | `min_window_height: 1` |
+| `trim_whitespace` | `bool` | Trim leading and trailing whitespace from the summary and body of received notifications.  Some clients send whitespace that you usually don't actually want.<br> <sup>*Default: `true`*</sup> | `trim_whitespace: true` |
+| `font_options` | `FontOptions` | How text is rasterized (hinting and antialiasing).  See [Font Options](#font-options) below.<br> <sup>*Default: see below*</sup> | `font_options: (hint_style: Slight)` |
 | `debug` | `bool` | Enable/disable debug rendering.<BR> <sup>*Default: `false`*</sup> | `debug: false` |
 | `debug_color` | `Color` | Primary color for debug rectangles.<br> <sup>*Default: `Color(r: 0.0, g: 1.0, b: 0.0, a: 1.0)`*</sup> | `debug_color: Color(r: 0.0, g: 1.0, b: 0.0, a: 1.0)` |
 | `debug_color_alt` | `Color` | Secondary color for debug rectangles.<br> <sup>*Default: `Color(r: 1.0, g: 0.0, b: 0.0, a: 1.0)`*</sup> | `debug_color_alt: Color(r: 1.0, g: 0.0, b: 0.0, a: 1.0)` |
@@ -66,3 +68,26 @@ Since they're just mouse buttons, all these shortcuts are `int`s, described by t
 The order of actions is set by the notification sender and so is totally arbitrary.  The only guarantee is that the default (`notification_action1`) will always be the *primary* action.
 
 The vast majority of notifications do not have any actions besides the default, so this is mainly here to support edge cases.
+
+## Font Options
+The `font_options` property controls how glyphs are rasterized.  Every sub-property is optional, and each one is applied over your system's setting on its own, so you can override one and leave the rest as `System`.
+
+**Careful with `System`:** it means the X resource database (`Xft.antialias`, `Xft.hintstyle`, `Xft.rgba` — what `xrdb -query` prints), *not* fontconfig, so your `~/.config/fontconfig` settings don't reach Wired.  When those resources aren't set — which is common under XWayland, and on window managers that don't run `xrdb` — cairo falls back to **full hinting**.  That's why `hint_style` defaults to `Slight` rather than `System`.  Everything else defaults to `System`, so your existing setup is left alone.
+
+### Properties (all optional)
+| Name | Type | Description | Example |
+| :--- | :--- | :---        | :---    |
+| `antialias` | `Antialias` | How glyphs are smoothed.  One of `System`, `None`, `Gray`, `Subpixel`.<br>`Subpixel` (aka LCD/ClearType) generally looks wrong on translucent windows, so `Gray` is worth trying if your system is set up for subpixel antialiasing and notifications look fringed.<br> <sup>*Default: `System`*</sup> | `antialias: Gray` |
+| `hint_style` | `HintStyle` | How far glyph outlines are distorted to fit the pixel grid.  One of `System`, `None`, `Slight`, `Medium`, `Full`.<br>`Full` gives crisper stems, but Pango positions glyphs using unhinted advances, so the distorted outlines end up with uneven gaps between letters.  It's worst on fonts that don't ship hinting instructions of their own (e.g. Ubuntu), where the autohinter takes over.<br> <sup>*Default: `Slight`*</sup> | `hint_style: Slight` |
+| `hint_metrics` | `HintMetrics` | Whether glyph advances are rounded to whole pixels.  One of `System`, `Off`, `On`.<br>`Off` places glyphs at fractional positions; smoother, but spacing can look irregular.  Worth trying if letter spacing still looks off to you with `hint_style: Slight`.<br> <sup>*Default: `On`, which is also what cairo uses on X11*</sup> | `hint_metrics: On` |
+| `subpixel_order` | `SubpixelOrder` | The subpixel layout of your display.  One of `System`, `Rgb`, `Bgr`, `Vrgb`, `Vbgr`.<br>Only used when `antialias` is `Subpixel`.<br> <sup>*Default: `System`*</sup> | `subpixel_order: Rgb` |
+
+### Example
+```
+font_options: (
+    antialias: System,
+    hint_style: Slight,
+    hint_metrics: On,
+    subpixel_order: System,
+),
+```
