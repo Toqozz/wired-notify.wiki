@@ -94,6 +94,8 @@ Note that markup is *only* available in config fields.  If a notification is sen
 ## Do Not Disturb
 As you may have seen above, Wired has a DnD mode which basically just halts sending notifications until enabled again.
 
+Notifications with critical urgency **will still be shown.**
+
 ```sh
 $ wired --dnd on
 $ wired --dnd off
